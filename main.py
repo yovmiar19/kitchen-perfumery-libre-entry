@@ -11,7 +11,13 @@ Method: Use skin-safe oils. On a 0.1g kitchen scale, tare between additions and 
 Safety: Patch-test one spray on your inner elbow and wait 24 hours; stop if red or itchy. Flammable - keep from flames."""
 
 
+OIL_GRAMS = (0.2, 0.2, 0.1, 0.1, 0.2, 0.3, 0.2, 0.2, 0.3, 0.1, 0.1)
+ALCOHOL_GRAMS = 8.0
+
+
 def main() -> None:
+    assert round(sum(OIL_GRAMS), 1) == 2.0, sum(OIL_GRAMS)
+    assert round(sum(OIL_GRAMS) + ALCOHOL_GRAMS, 1) == 10.0
     assert 1 <= len(ENTRY) <= 800, len(ENTRY)
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
